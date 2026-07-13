@@ -6,10 +6,10 @@
 -- ██████╔╝███████╗ ╚████╔╝ ██║███████╗███████╗██║  ██║██║  ██║
 -- ╚═════╝ ╚══════╝  ╚═══╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
 -- ============================================================
--- 🚀 3D ULTRA MODE v6.2 by LeonTop & YarikMogychi
+-- 🚀 3D ULTRA MODE v6.3 by LeonTop & YarikMogychi
 -- 🔑 Ключ: Godmodleon6727
--- 📌 Поддержка: MM2 | Steal a Brainrot | Grow a Garden
--- 💡 Исправлено: роли, вкладки, дизайн
+-- 📌 Работает в: MM2 | Steal a Brainrot | Grow a Garden
+-- 💡 Автоопределение игры + Вкладки + Роли
 -- ============================================================
 
 local KEY = "Godmodleon6727"
@@ -53,7 +53,7 @@ local function CheckKey()
     title.Size = UDim2.new(1, 0, 0, 60)
     title.Position = UDim2.new(0, 0, 0, 5)
     title.BackgroundTransparency = 1
-    title.Text = "⚡ 3D ULTRA MODE v6.2 ⚡"
+    title.Text = "⚡ 3D ULTRA MODE v6.3 ⚡"
     title.TextColor3 = Color3.fromRGB(0, 255, 255)
     title.Font = Enum.Font.GothamBold
     title.TextSize = 28
@@ -120,21 +120,28 @@ if not CheckKey() then
     return
 end
 
--- ======== ОПРЕДЕЛЕНИЕ ИГРЫ ========
-local GAME = {
+-- ======== АВТООПРЕДЕЛЕНИЕ ИГРЫ ========
+local GAME_IDS = {
     MM2 = 142823291,
     BRAINROT = 13581717999,
     GARDEN = 7869401338
 }
 
 local currentGame = "UNKNOWN"
-if PlaceId == GAME.MM2 then
-    currentGame = "MM2"
-elseif PlaceId == GAME.BRAINROT then
-    currentGame = "BRAINROT"
-elseif PlaceId == GAME.GARDEN then
-    currentGame = "GARDEN"
+for gameName, id in pairs(GAME_IDS) do
+    if PlaceId == id then
+        currentGame = gameName
+        break
+    end
 end
+
+-- Если игра не определена, показываем все вкладки
+if currentGame == "UNKNOWN" then
+    currentGame = "ALL"
+end
+
+print("🎮 Игра: " .. currentGame)
+print("📌 PlaceId: " .. PlaceId)
 
 local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
@@ -180,7 +187,7 @@ ScreenGui.Name = "3D_Ultra_Mode"
 ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
 local MainFrame = Instance.new("Frame")
-MainFrame.Size = UDim2.new(0, 350, 0, 520)
+MainFrame.Size = UDim2.new(0, 350, 0, 500)
 MainFrame.Position = UDim2.new(0.02, 0, 0.05, 0)
 MainFrame.BackgroundColor3 = Color3.fromRGB(8, 8, 16)
 MainFrame.BackgroundTransparency = 0.05
@@ -220,7 +227,7 @@ local Title = Instance.new("TextLabel")
 Title.Size = UDim2.new(1, 0, 0, 45)
 Title.BackgroundColor3 = Color3.fromRGB(0, 20, 40)
 Title.BackgroundTransparency = 0.3
-Title.Text = "🌀 3D ULTRA MODE v6.2"
+Title.Text = "🌀 3D ULTRA MODE v6.3"
 Title.TextColor3 = Color3.fromRGB(0, 255, 255)
 Title.Font = Enum.Font.GothamBold
 Title.TextSize = 16
@@ -232,9 +239,6 @@ tabFrame.Size = UDim2.new(1, 0, 0, 30)
 tabFrame.Position = UDim2.new(0, 0, 0, 45)
 tabFrame.BackgroundTransparency = 1
 tabFrame.Parent = MainFrame
-
-local tabs = {}
-local currentTab = "MM2"
 
 local function CreateTab(name, yPos)
     local tab = Instance.new("TextButton")
@@ -271,11 +275,6 @@ end
 local mm2Content = CreateTabContent()
 local brainrotContent = CreateTabContent()
 local gardenContent = CreateTabContent()
-
--- Скрыть все, кроме активной
-mm2Content.Visible = true
-brainrotContent.Visible = false
-gardenContent.Visible = false
 
 -- ======== ФУНКЦИЯ СОЗДАНИЯ КНОПОК ========
 local function CreateButton(parent, text, default, yPos, color)
@@ -352,36 +351,40 @@ gardenY = gardenY + 35
 
 gardenContent.CanvasSize = UDim2.new(0, 0, 0, gardenY + 10)
 
--- ======== ОБРАБОТЧИКИ ВКЛАДОК ========
-tabMM2.MouseButton1Click:Connect(function()
-    currentTab = "MM2"
+-- ======== ПРЯЧЕМ ВКЛАДКИ ДЛЯ НЕПОДХОДЯЩИХ ИГР ========
+if currentGame == "MM2" then
+    tabBrainrot.Visible = false
+    tabGarden.Visible = false
+    tabMM2.Position = UDim2.new(0.35, 0, 0, 0)
+    tabMM2.Size = UDim2.new(0.3, 0, 1, 0)
     mm2Content.Visible = true
     brainrotContent.Visible = false
     gardenContent.Visible = false
-    tabMM2.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
-    tabBrainrot.BackgroundColor3 = Color3.fromRGB(20, 20, 50)
-    tabGarden.BackgroundColor3 = Color3.fromRGB(20, 20, 50)
-end)
-
-tabBrainrot.MouseButton1Click:Connect(function()
-    currentTab = "BRAINROT"
+elseif currentGame == "BRAINROT" then
+    tabMM2.Visible = false
+    tabGarden.Visible = false
+    tabBrainrot.Position = UDim2.new(0.35, 0, 0, 0)
+    tabBrainrot.Size = UDim2.new(0.3, 0, 1, 0)
     mm2Content.Visible = false
     brainrotContent.Visible = true
     gardenContent.Visible = false
-    tabMM2.BackgroundColor3 = Color3.fromRGB(20, 20, 50)
-    tabBrainrot.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
-    tabGarden.BackgroundColor3 = Color3.fromRGB(20, 20, 50)
-end)
-
-tabGarden.MouseButton1Click:Connect(function()
-    currentTab = "GARDEN"
+elseif currentGame == "GARDEN" then
+    tabMM2.Visible = false
+    tabBrainrot.Visible = false
+    tabGarden.Position = UDim2.new(0.35, 0, 0, 0)
+    tabGarden.Size = UDim2.new(0.3, 0, 1, 0)
     mm2Content.Visible = false
     brainrotContent.Visible = false
     gardenContent.Visible = true
-    tabMM2.BackgroundColor3 = Color3.fromRGB(20, 20, 50)
-    tabBrainrot.BackgroundColor3 = Color3.fromRGB(20, 20, 50)
-    tabGarden.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
-end)
+else
+    -- ALL: показываем всё
+    tabMM2.Visible = true
+    tabBrainrot.Visible = true
+    tabGarden.Visible = true
+    mm2Content.Visible = true
+    brainrotContent.Visible = false
+    gardenContent.Visible = false
+end
 
 -- ======== ОБЩИЕ КНОПКИ (внизу) ========
 local commonFrame = Instance.new("Frame")
@@ -394,7 +397,7 @@ local jumpBtn = CreateButton(commonFrame, "🦘 Infinite Jump", Settings.Infinit
 local flyBtn = CreateButton(commonFrame, "✈️ Fly Mode", Settings.FlyMode, 35, Color3.fromRGB(200, 150, 0))
 local noclipBtn = CreateButton(commonFrame, "🌀 Noclip", Settings.Noclip, 65, Color3.fromRGB(0, 200, 100))
 
--- ======== РЕГУЛЯТОР СКОРОСТИ (внизу) ========
+-- ======== РЕГУЛЯТОР СКОРОСТИ ========
 local speedFrame = Instance.new("Frame")
 speedFrame.Size = UDim2.new(0.9, 0, 0, 25)
 speedFrame.Position = UDim2.new(0.05, 0, 0, 5)
@@ -591,19 +594,18 @@ speedReset.MouseButton1Click:Connect(function()
     speedLabel.Text = "🚀 50"
 end)
 
--- ======== ФУНКЦИЯ ДЛЯ РОЛЕЙ (ИСПРАВЛЕННАЯ) ========
-if currentGame == "MM2" then
-    local function RoleESP()
-        local banners = {}
-        
-        -- Получение роли через скрытые переменные
-        local function GetRole(player)
-            if player == LocalPlayer then return nil end
-            
-            local character = player.Character
-            if not character then return "Innocent" end
-            
-            -- Проверка через BoolValue
-            for _, child in pairs(character:GetChildren()) do
-                if child:IsA("BoolValue") then
-                    if child.Name ==
+-- ======== ВКЛАДКИ: ПЕРЕКЛЮЧЕНИЕ ========
+tabMM2.MouseButton1Click:Connect(function()
+    mm2Content.Visible = true
+    brainrotContent.Visible = false
+    gardenContent.Visible = false
+    tabMM2.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+    tabBrainrot.BackgroundColor3 = Color3.fromRGB(20, 20, 50)
+    tabGarden.BackgroundColor3 = Color3.fromRGB(20, 20, 50)
+end)
+
+tabBrainrot.MouseButton1Click:Connect(function()
+    mm2Content.Visible = false
+    brainrotContent.Visible = true
+    gardenContent.Visible = false
+    tabMM2.Back
