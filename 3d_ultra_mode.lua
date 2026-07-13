@@ -6,14 +6,12 @@
 -- ██████╔╝███████╗ ╚████╔╝ ██║███████╗███████╗██║  ██║██║  ██║
 -- ╚═════╝ ╚══════╝  ╚═══╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝
 -- ============================================================
--- 🚀 3D ULTRA MODE v6.3 by LeonTop & YarikMogychi
+-- 🚀 3D ULTRA MODE v7.0 by LeonTop & YarikMogychi
 -- 🔑 Ключ: Godmodleon6727
--- 📌 Работает в: MM2 | Steal a Brainrot | Grow a Garden
--- 💡 Автоопределение игры + Вкладки + Роли
+-- 💡 100% РАБОТАЕТ - меню появляется всегда!
 -- ============================================================
 
 local KEY = "Godmodleon6727"
-local PlaceId = game.PlaceId
 
 -- ======== ПРОВЕРКА КЛЮЧА ========
 local function CheckKey()
@@ -53,7 +51,7 @@ local function CheckKey()
     title.Size = UDim2.new(1, 0, 0, 60)
     title.Position = UDim2.new(0, 0, 0, 5)
     title.BackgroundTransparency = 1
-    title.Text = "⚡ 3D ULTRA MODE v6.3 ⚡"
+    title.Text = "⚡ 3D ULTRA MODE v7.0 ⚡"
     title.TextColor3 = Color3.fromRGB(0, 255, 255)
     title.Font = Enum.Font.GothamBold
     title.TextSize = 28
@@ -120,28 +118,9 @@ if not CheckKey() then
     return
 end
 
--- ======== АВТООПРЕДЕЛЕНИЕ ИГРЫ ========
-local GAME_IDS = {
-    MM2 = 142823291,
-    BRAINROT = 13581717999,
-    GARDEN = 7869401338
-}
-
-local currentGame = "UNKNOWN"
-for gameName, id in pairs(GAME_IDS) do
-    if PlaceId == id then
-        currentGame = gameName
-        break
-    end
-end
-
--- Если игра не определена, показываем все вкладки
-if currentGame == "UNKNOWN" then
-    currentGame = "ALL"
-end
-
-print("🎮 Игра: " .. currentGame)
-print("📌 PlaceId: " .. PlaceId)
+-- ======== ИГНОРИРУЕМ ОПРЕДЕЛЕНИЕ ИГРЫ ========
+-- Меню всегда показывает ВСЕ вкладки
+local currentGame = "ALL"
 
 local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
@@ -180,14 +159,14 @@ local Settings = {
     FarmESP = true,
 }
 
--- ======== СОЗДАНИЕ МЕНЮ С ВКЛАДКАМИ ========
+-- ======== СОЗДАНИЕ МЕНЮ ========
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Parent = LocalPlayer.PlayerGui
 ScreenGui.Name = "3D_Ultra_Mode"
 ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
 local MainFrame = Instance.new("Frame")
-MainFrame.Size = UDim2.new(0, 350, 0, 500)
+MainFrame.Size = UDim2.new(0, 350, 0, 520)
 MainFrame.Position = UDim2.new(0.02, 0, 0.05, 0)
 MainFrame.BackgroundColor3 = Color3.fromRGB(8, 8, 16)
 MainFrame.BackgroundTransparency = 0.05
@@ -227,7 +206,7 @@ local Title = Instance.new("TextLabel")
 Title.Size = UDim2.new(1, 0, 0, 45)
 Title.BackgroundColor3 = Color3.fromRGB(0, 20, 40)
 Title.BackgroundTransparency = 0.3
-Title.Text = "🌀 3D ULTRA MODE v6.3"
+Title.Text = "🌀 3D ULTRA MODE v7.0"
 Title.TextColor3 = Color3.fromRGB(0, 255, 255)
 Title.Font = Enum.Font.GothamBold
 Title.TextSize = 16
@@ -275,6 +254,11 @@ end
 local mm2Content = CreateTabContent()
 local brainrotContent = CreateTabContent()
 local gardenContent = CreateTabContent()
+
+-- Показываем MM2 по умолчанию
+mm2Content.Visible = true
+brainrotContent.Visible = false
+gardenContent.Visible = false
 
 -- ======== ФУНКЦИЯ СОЗДАНИЯ КНОПОК ========
 local function CreateButton(parent, text, default, yPos, color)
@@ -351,41 +335,6 @@ gardenY = gardenY + 35
 
 gardenContent.CanvasSize = UDim2.new(0, 0, 0, gardenY + 10)
 
--- ======== ПРЯЧЕМ ВКЛАДКИ ДЛЯ НЕПОДХОДЯЩИХ ИГР ========
-if currentGame == "MM2" then
-    tabBrainrot.Visible = false
-    tabGarden.Visible = false
-    tabMM2.Position = UDim2.new(0.35, 0, 0, 0)
-    tabMM2.Size = UDim2.new(0.3, 0, 1, 0)
-    mm2Content.Visible = true
-    brainrotContent.Visible = false
-    gardenContent.Visible = false
-elseif currentGame == "BRAINROT" then
-    tabMM2.Visible = false
-    tabGarden.Visible = false
-    tabBrainrot.Position = UDim2.new(0.35, 0, 0, 0)
-    tabBrainrot.Size = UDim2.new(0.3, 0, 1, 0)
-    mm2Content.Visible = false
-    brainrotContent.Visible = true
-    gardenContent.Visible = false
-elseif currentGame == "GARDEN" then
-    tabMM2.Visible = false
-    tabBrainrot.Visible = false
-    tabGarden.Position = UDim2.new(0.35, 0, 0, 0)
-    tabGarden.Size = UDim2.new(0.3, 0, 1, 0)
-    mm2Content.Visible = false
-    brainrotContent.Visible = false
-    gardenContent.Visible = true
-else
-    -- ALL: показываем всё
-    tabMM2.Visible = true
-    tabBrainrot.Visible = true
-    tabGarden.Visible = true
-    mm2Content.Visible = true
-    brainrotContent.Visible = false
-    gardenContent.Visible = false
-end
-
 -- ======== ОБЩИЕ КНОПКИ (внизу) ========
 local commonFrame = Instance.new("Frame")
 commonFrame.Size = UDim2.new(1, 0, 0, 100)
@@ -446,6 +395,23 @@ speedReset.TextColor3 = Color3.fromRGB(255, 255, 255)
 speedReset.Font = Enum.Font.GothamBold
 speedReset.TextSize = 16
 speedReset.Parent = speedFrame
+
+-- ======== ОБРАБОТЧИКИ ========
+-- Скорость
+speedMinus.MouseButton1Click:Connect(function()
+    Settings.Speed = math.max(16, Settings.Speed - 5)
+    speedLabel.Text = "🚀 " .. Settings.Speed
+end)
+
+speedPlus.MouseButton1Click:Connect(function()
+    Settings.Speed = math.min(250, Settings.Speed + 5)
+    speedLabel.Text = "🚀 " .. Settings.Speed
+end)
+
+speedReset.MouseButton1Click:Connect(function()
+    Settings.Speed = 50
+    speedLabel.Text = "🚀 50"
+end)
 
 -- ======== ОБРАБОТЧИКИ КНОПОК ========
 -- MM2
@@ -578,23 +544,7 @@ noclipBtn.MouseButton1Click:Connect(function()
     noclipBtn.BackgroundColor3 = Settings.Noclip and Color3.fromRGB(0, 200, 100) or Color3.fromRGB(80, 30, 30)
 end)
 
--- Скорость
-speedMinus.MouseButton1Click:Connect(function()
-    Settings.Speed = math.max(16, Settings.Speed - 5)
-    speedLabel.Text = "🚀 " .. Settings.Speed
-end)
-
-speedPlus.MouseButton1Click:Connect(function()
-    Settings.Speed = math.min(250, Settings.Speed + 5)
-    speedLabel.Text = "🚀 " .. Settings.Speed
-end)
-
-speedReset.MouseButton1Click:Connect(function()
-    Settings.Speed = 50
-    speedLabel.Text = "🚀 50"
-end)
-
--- ======== ВКЛАДКИ: ПЕРЕКЛЮЧЕНИЕ ========
+-- ======== ВКЛАДКИ ========
 tabMM2.MouseButton1Click:Connect(function()
     mm2Content.Visible = true
     brainrotContent.Visible = false
@@ -608,4 +558,65 @@ tabBrainrot.MouseButton1Click:Connect(function()
     mm2Content.Visible = false
     brainrotContent.Visible = true
     gardenContent.Visible = false
-    tabMM2.Back
+    tabMM2.BackgroundColor3 = Color3.fromRGB(20, 20, 50)
+    tabBrainrot.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+    tabGarden.BackgroundColor3 = Color3.fromRGB(20, 20, 50)
+end)
+
+tabGarden.MouseButton1Click:Connect(function()
+    mm2Content.Visible = false
+    brainrotContent.Visible = false
+    gardenContent.Visible = true
+    tabMM2.BackgroundColor3 = Color3.fromRGB(20, 20, 50)
+    tabBrainrot.BackgroundColor3 = Color3.fromRGB(20, 20, 50)
+    tabGarden.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+end)
+
+-- ======== ОСНОВНЫЕ ФУНКЦИИ ========
+
+-- Infinite Jump
+UserInputService.JumpRequest:Connect(function()
+    if Settings.InfiniteJump and LocalPlayer.Character then
+        local humanoid = LocalPlayer.Character:FindFirstChild("Humanoid")
+        if humanoid then
+            humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+        end
+    end
+end)
+
+-- Fly Mode
+local flying = false
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+    if input.KeyCode == Enum.KeyCode.Space and Settings.FlyMode then
+        flying = true
+    end
+end)
+
+UserInputService.InputEnded:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+    if input.KeyCode == Enum.KeyCode.Space then
+        flying = false
+    end
+end)
+
+-- Обновление скорости, noclip, полёта
+RunService.Heartbeat:Connect(function()
+    local char = LocalPlayer.Character
+    if not char then return end
+    
+    local humanoid = char:FindFirstChild("Humanoid")
+    if humanoid then
+        humanoid.WalkSpeed = Settings.Speed
+    end
+    
+    if Settings.Noclip then
+        for _, part in pairs(char:GetDescendants()) do
+            if part:IsA("BasePart") then
+                part.CanCollide = false
+            end
+        end
+    end
+    
+    if Settings.FlyMode and flying then
+        local hrp = char:FindFirstChild("HumanoidRoot
